@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Todo App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <h1>Todo App</h1>
+  <p>Gérez vos tâches facilement</p>
+</header>
+
+<div class="stats">
+  <div class="stat-pill">Total : <span id="count-total">0</span></div>
+  <div class="stat-pill">Restantes : <span id="count-pending">0</span></div>
+  <div class="stat-pill">Terminées : <span id="count-done">0</span></div>
+</div>
+
+<div class="container">
+  <div class="input-area">
+    <input type="text" id="task-input" placeholder="Ajouter une nouvelle tâche..." autocomplete="off"/>
+    <select class="priority-select" id="priority-select">
+      <option value="medium">Normale</option>
+      <option value="high">Urgente</option>
+      <option value="low">Basse</option>
+    </select>
+    <button class="btn-add" onclick="addTask()">+ Ajouter</button>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all"     onclick="setFilter('all', this)">Toutes</button>
+    <button class="filter-btn"        data-filter="pending" onclick="setFilter('pending', this)">En cours</button>
+    <button class="filter-btn"        data-filter="done"    onclick="setFilter('done', this)">Terminées</button>
+  </div>
+
+  <ul id="task-list"></ul>
+
+  <div class="footer-actions">
+    <button class="btn-clear" onclick="clearDone()">Supprimer les terminées</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
